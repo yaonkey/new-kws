@@ -99,7 +99,6 @@ const setLocale = async (nextLocale: 'ru' | 'en') => {
 const links = computed(() => [
   { to: '/', label: t('nav.home'), short: t('nav.home'), exact: true },
   { to: '/products', label: t('nav.products'), short: t('nav.products'), exact: false },
-  { to: '/patterns', label: t('nav.patterns'), short: t('nav.patterns'), exact: false },
   { to: '/socials', label: t('nav.socials'), short: t('nav.orderShort'), exact: false },
 ])
 

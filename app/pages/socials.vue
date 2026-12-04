@@ -21,16 +21,16 @@ const ru = computed(() => locale.value === 'ru')
 
 const facts = computed(() => ru.value
   ? [
-      { value: 'от 3 до 20', note: 'дней, пока свяжем' },
+      { value: 'от 2 до 14', note: 'дней, пока свяжем' },
       { value: '3 службы', note: 'Почта, Озон и Яндекс' },
       { value: 'перевод', note: 'когда заказ уже подтверждён' },
-      { value: 'Пн–Пт', note: 'в выходные пишем чуть позже' },
+      { value: 'без выходных', note: 'отвечаем каждый день' },
     ]
   : [
-      { value: '3 to 20', note: 'days to knit it' },
+      { value: '2 to 14', note: 'days to knit it' },
       { value: '3 carriers', note: 'Post, Ozon and Yandex' },
       { value: 'transfer', note: 'once the order is confirmed' },
-      { value: 'Mon–Fri', note: 'weekends get a slower reply' },
+      { value: 'no days off', note: 'we reply every day' },
     ])
 
 const steps = computed(() => ru.value
@@ -47,13 +47,13 @@ const steps = computed(() => ru.value
 
 const conditions = computed(() => ru.value
   ? [
-      { title: 'Срок', text: 'Вяжем от 3 до 20 дней. Точное число пишем в переписке, когда заказ уже подтверждён.' },
+      { title: 'Срок', text: 'Вяжем от 2 до 14 дней, без выходных. Точное число пишем в переписке, когда заказ уже подтверждён.' },
       { title: 'Как доедет', text: 'По Москве к метро — 100–350 ₽. По России — Почта, Озон или Яндекс. Можно забрать самим в Рублёво.' },
       { title: 'Как платить', text: 'На сайте оплаты нет. Когда заказ подтверждён, реквизиты приходят в телеграм.' },
       { title: 'Если уже уехала', text: 'Почти всё можно связать ещё раз. Если вещь одна и повтора не будет, скажем сразу.' },
     ]
   : [
-      { title: 'Timing', text: 'Knitting takes 3 to 20 days. We write the exact number in the chat once the order is confirmed.' },
+      { title: 'Timing', text: 'Knitting takes 2 to 14 days, with no days off. We write the exact number in the chat once the order is confirmed.' },
       { title: 'How it travels', text: 'Moscow metro delivery is 100–350 RUB. Across Russia: the Post, Ozon or Yandex. Pickup in Rublyovo is fine too.' },
       { title: 'How to pay', text: 'The site does not charge you. Once the order is confirmed, the details arrive in Telegram.' },
       { title: 'If it already left', text: 'Almost everything can be knitted again. If a piece is one of a kind, we say so at once.' },
@@ -66,6 +66,7 @@ const deliveries = computed(() => ru.value
       { title: 'Озон', price: 'по тарифу', text: 'Нужны город, пункт выдачи и телефон получателя.' },
       { title: 'Яндекс', price: 'по тарифу', text: 'Нужны город, адрес пункта и телефон, чтобы курьер нашёл вас.' },
       { title: 'Самовывоз', price: '0 ₽', text: 'пос. Рублево, ул. Новорублевская, д. 2. Час встречи выбираем в переписке.' },
+      { title: 'За пределами России', price: 'отдельно', text: 'Доставка не на территории РФ обсуждается отдельно.' },
     ]
   : [
       { title: 'Moscow', price: '100–350 RUB', text: 'We bring it to a metro station. Send the station and a phone number.' },
@@ -73,22 +74,23 @@ const deliveries = computed(() => ru.value
       { title: 'Ozon', price: 'by rate', text: 'We need the city, the pickup point and the recipient’s phone.' },
       { title: 'Yandex', price: 'by rate', text: 'We need the city, the point address and a phone so the courier can find you.' },
       { title: 'Pickup', price: '0 RUB', text: 'Rublyovo, Novorublevskaya 2. We pick the hour in the chat.' },
+      { title: 'Outside Russia', price: 'separately', text: 'Delivery outside Russia is discussed separately.' },
     ])
 
 const faqs = computed(() => ru.value
   ? [
       { q: 'Можно заказать то, чего нет в каталоге?', a: 'В каталоге то, что уже вязали. Персонажа можно предложить: если пряжа есть, работа встанет в очередь.' },
       { q: 'Сколько выйдет доставка?', a: 'До метро в Москве — 100–350 ₽. По России цена зависит от службы и города, её напишем в переписке.' },
-      { q: 'Свяжете ещё раз то, что уже уехало?', a: 'Чаще всего да. Игрушка вяжется заново, срок тот же — от 3 до 20 дней.' },
+      { q: 'Свяжете ещё раз то, что уже уехало?', a: 'Чаще всего да. Игрушка вяжется заново, срок тот же — от 2 до 14 дней.' },
       { q: 'Что лежит в посылке?', a: 'Сама игрушка и короткая записка из мастерской.' },
-      { q: 'Когда ответите?', a: 'В будни обычно в тот же день. В субботу и воскресенье ответ может прийти в понедельник.' },
+      { q: 'Когда ответите?', a: 'Обычно в тот же день. Работаем без выходных, так что в субботу и воскресенье тоже отвечаем.' },
     ]
   : [
       { q: 'Can I ask for something that is not in the catalog?', a: 'The catalog is what we have knitted before. Suggest a character, and if the yarn is on hand the work joins the queue.' },
       { q: 'What will delivery cost?', a: 'To a Moscow metro station it is 100–350 RUB. Across Russia it depends on the carrier and the city, and we write the number in the chat.' },
-      { q: 'Will you knit again something that already left?', a: 'Most of the time, yes. It is knitted from scratch, so the wait is the same: 3 to 20 days.' },
+      { q: 'Will you knit again something that already left?', a: 'Most of the time, yes. It is knitted from scratch, so the wait is the same: 2 to 14 days.' },
       { q: 'What is in the parcel?', a: 'The toy itself and a short note from the workshop.' },
-      { q: 'When will you reply?', a: 'On weekdays, usually the same day. On Saturday and Sunday the reply may wait until Monday.' },
+      { q: 'When will you reply?', a: 'Usually the same day. We work with no days off, so Saturday and Sunday get a reply too.' },
     ])
 
 useSeoMeta({
@@ -118,7 +120,7 @@ useSeoMeta({
         <p class="script mt-3 text-2xl text-[#f3c7cb]">{{ ru ? 'мы на связи в телеграме' : 'we are in Telegram' }}</p>
         <div class="mt-6 flex flex-wrap gap-3">
           <NuxtLink :to="localePath('/products')" class="circus-btn-primary">{{ ru ? 'Смотреть каталог и цены' : 'See the catalog and prices' }}</NuxtLink>
-          <a href="https://t.me/kofworkshop" target="_blank" rel="noopener noreferrer" class="circus-btn-secondary">{{ ru ? 'Написать в телеграм' : 'Message on Telegram' }}</a>
+          <a href="https://t.me/Kofonkina" target="_blank" rel="noopener noreferrer" class="circus-btn-secondary">{{ ru ? 'Написать в телеграм' : 'Message on Telegram' }}</a>
         </div>
       </div>
       <aside v-reveal class="paper reveal grid grid-cols-2 gap-4 p-5" style="--rd: 100ms">

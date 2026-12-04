@@ -1,8 +1,14 @@
 import { mockShelves } from '~/data/mockCatalog'
 
+export type PublicShelfItem = {
+  name: string
+  stock: number
+}
+
 export type PublicShelf = {
   name: string
   address?: string
+  items?: PublicShelfItem[]
 }
 
 export const useShelvesApi = () => {

@@ -5,7 +5,7 @@ export const useTelegramCheckout = () => {
   const config = useRuntimeConfig()
   const cart = useCart()
   const currency = computed(() => (locale.value === 'ru' ? 'RUB' : 'USD'))
-  const telegramUsername = computed(() => String(config.public.telegramUsername || '').trim().replace(/^@+/, ''))
+  const telegramUsername = computed(() => 'Kofonkina')
 
   const telegramMessage = computed(() => {
     if (!cart.items.value.length) {

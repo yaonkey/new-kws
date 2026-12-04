@@ -21,7 +21,7 @@ const { data: catalog } = await useAsyncData(() => `home-catalog-${locale.value}
 const goods = computed(() => (catalog.value?.products ?? []).filter((product) => !product.is_schema))
 const inStock = (product: CatalogProduct) => getProductStockStatus(product) !== 'out_of_stock'
 const stockGoods = computed(() => goods.value.filter(inStock))
-const featured = computed(() => goods.value.find((product) => hasProductLabel(product, 'new') && inStock(product)) || stockGoods.value[0] || goods.value[0] || null)
+const featured = computed(() => goods.value.find((product) => product.siteHero) || goods.value.find((product) => hasProductLabel(product, 'new') && inStock(product)) || stockGoods.value[0] || goods.value[0] || null)
 const featuredTitle = computed(() => featured.value ? getLocalizedField(featured.value.title, locale.value) : '')
 const featuredPrice = computed(() => featured.value ? getPriceByLocale(getProductEffectivePrice(featured.value), locale.value) : 0)
 const featuredImage = computed(() => featured.value ? getPrimaryProductImage(featured.value) : '')
@@ -39,7 +39,7 @@ const services = computed(() => isRu.value
 
 const deliveryItems = computed(() => isRu.value
   ? ['Москва: доставка к метро от 100 до 350 руб', 'Самовывоз: пос. Рублево, ул. Новорублевская, д. 2', 'По России: Почта России, Озон Доставка или Яндекс Доставка']
-  : ['Moscow: metro delivery from 100 to 350 RUB', 'Pickup: Rublyovo, Novorublevskaya 2', 'Russia-wide shipping via Russian Post, Ozon Delivery or Yandex Delivery'])
+  : ['Moscow: metro delivery from 100 to 350 RUB', 'Pickup: Rublyovo, Novorublevskaya 2', 'Russia-wide shipping via Russian Post, Ozon Delivery or Yandex Delivery', 'Delivery outside Russia is discussed separately'])
 
 const socialLinks = [
   { key: 'vk', href: 'https://vk.com/kofworkshop' },
@@ -52,6 +52,14 @@ const socialLinks = [
   { key: 'twitch', href: 'https://twitch.tv/bakasempaides' },
   { key: 'pikabu', href: 'https://pikabu.ru/@megawhat' },
 ] as const
+
+const openShelves = ref<string[]>([])
+const shelfOpen = (name: string) => openShelves.value.includes(name)
+const toggleShelf = (name: string) => {
+  openShelves.value = shelfOpen(name) ? openShelves.value.filter((item) => item !== name) : [...openShelves.value, name]
+}
+const shelfItems = (shelf: { items?: { name: string; stock: number }[] }) =>
+  [...(shelf.items || [])].filter((item) => item.stock > 0).sort((a, b) => a.name.localeCompare(b.name, 'ru'))
 
 const cart = useCart()
 const { flyToCart } = useCartFx()
@@ -86,7 +94,6 @@ onMounted(() => {
         <p class="mt-4 max-w-xl text-circus-muted">{{ t('home.subtitle') }}</p>
         <div class="mt-6 flex flex-wrap gap-3">
           <NuxtLink :to="localePath('/products')" class="circus-btn-primary">{{ t('home.ctaProducts') }}</NuxtLink>
-          <NuxtLink :to="localePath('/patterns')" class="circus-btn-secondary">{{ t('home.ctaPatterns') }}</NuxtLink>
         </div>
       </div>
 
@@ -137,10 +144,28 @@ onMounted(() => {
       </article>
       <article v-if="shelves?.length" v-reveal class="paper reveal p-6" style="--rd: 80ms">
         <p class="script text-2xl text-circus-red">{{ t('home.shelvesTitle') }}</p>
-        <ul class="mt-3 space-y-3">
-          <li v-for="shelf in shelves" :key="shelf.name">
-            <p class="font-semibold">{{ shelf.name }}</p>
-            <p v-if="shelf.address" class="text-sm paper-muted">{{ shelf.address }}</p>
+        <ul class="mt-3 space-y-2">
+          <li v-for="shelf in shelves" :key="shelf.name" class="overflow-hidden rounded-2xl bg-white/70">
+            <button type="button" class="flex w-full items-center justify-between gap-3 px-4 py-3 text-left" @click="toggleShelf(shelf.name)">
+              <span>
+                <span class="block font-semibold">{{ shelf.name }}</span>
+                <span v-if="shelf.address" class="block text-sm paper-muted">{{ shelf.address }}</span>
+              </span>
+              <span class="faq-mark text-circus-red" :class="{ 'is-open': shelfOpen(shelf.name) }">+</span>
+            </button>
+            <div class="faq-panel" :class="{ 'is-open': shelfOpen(shelf.name) }">
+              <div class="faq-panel-clip">
+                <div class="faq-panel-text px-4 pb-3">
+                  <ul v-if="shelfItems(shelf).length" class="space-y-1 text-sm">
+                    <li v-for="item in shelfItems(shelf)" :key="item.name" class="flex items-baseline justify-between gap-3">
+                      <span>{{ item.name }}</span>
+                      <span class="shrink-0 tabular">{{ item.stock }} {{ isRu ? 'шт.' : 'pcs' }}</span>
+                    </li>
+                  </ul>
+                  <p v-else class="text-sm paper-muted">{{ isRu ? 'Сейчас пусто' : 'Nothing here right now' }}</p>
+                </div>
+              </div>
+            </div>
           </li>
         </ul>
       </article>

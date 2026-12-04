@@ -26,6 +26,7 @@ export interface CatalogProduct {
   hasPdf?: boolean
   pdfPrice?: number | PriceValue
   stock?: number | null
+  siteHero?: boolean
 }
 
 export interface CartItem {

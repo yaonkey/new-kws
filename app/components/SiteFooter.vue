@@ -21,7 +21,6 @@ const socialLinks = [
       <p>{{ t('footer.copyright') }}</p>
       <div class="flex flex-wrap gap-3">
         <NuxtLink :to="localePath('/products')" class="hover:text-circus-red">{{ t('nav.products') }}</NuxtLink>
-        <NuxtLink :to="localePath('/patterns')" class="hover:text-circus-red">{{ t('nav.patterns') }}</NuxtLink>
         <NuxtLink :to="localePath('/socials')" class="hover:text-circus-red">{{ t('nav.socials') }}</NuxtLink>
       </div>
       <div class="flex flex-wrap gap-2">

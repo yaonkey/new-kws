@@ -73,6 +73,17 @@ export const mockMarket: UpcomingMarket = {
 }
 
 export const mockShelves: PublicShelf[] = [
-  { name: 'Полочка у метро', address: 'Москва' },
-  { name: 'Мастерская', address: 'пос. Рублево, ул. Новорублевская, д. 2' },
+  {
+    name: 'Полочка у метро',
+    address: 'Москва',
+    items: [
+      { name: 'Грязный котёнок', stock: 1 },
+      { name: 'Милая лягушка', stock: 2 },
+    ],
+  },
+  {
+    name: 'Мастерская',
+    address: 'пос. Рублево, ул. Новорублевская, д. 2',
+    items: [{ name: 'Капибара', stock: 1 }],
+  },
 ]
