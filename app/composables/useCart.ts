@@ -27,6 +27,7 @@ export interface CatalogProduct {
   pdfPrice?: number | PriceValue
   stock?: number | null
   siteHero?: boolean
+  shelves?: { name: string; stock: number }[]
 }
 
 export interface CartItem {

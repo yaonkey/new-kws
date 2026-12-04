@@ -70,6 +70,10 @@ const add = () => {
           <button class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-[#efe6dc]" :aria-label="t('products.close')" @click="close">✕</button>
           <h2 class="pr-10 font-display text-3xl font-bold">{{ title }}</h2>
           <span class="inline-flex rounded-full bg-[#efe6dc] px-3 py-1 text-xs font-semibold">{{ badge }}</span>
+          <div v-if="product.shelves?.length" class="space-y-1 text-sm">
+            <p class="font-semibold">{{ t('products.stock.onShelf') }}</p>
+            <p v-for="shelf in product.shelves" :key="shelf.name">{{ shelf.name }} · {{ shelf.stock }}</p>
+          </div>
           <p v-if="description" class="leading-relaxed paper-muted">{{ description }}</p>
           <ul v-if="details.length" class="space-y-1 text-sm paper-muted">
             <li v-for="line in details" :key="line">· {{ line }}</li>

@@ -75,7 +75,8 @@
     "stock": {
       "in_stock": "in stock",
       "out_of_stock": "made to order",
-      "pieces": "{count} pcs"
+      "pieces": "{count} pcs",
+      "onShelf": "on a shelf"
     }
   },
   "patterns": {
