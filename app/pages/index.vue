@@ -21,7 +21,7 @@ const { data: catalog } = await useAsyncData(() => `home-catalog-${locale.value}
 const goods = computed(() => (catalog.value?.products ?? []).filter((product) => !product.is_schema))
 const inStock = (product: CatalogProduct) => getProductStockStatus(product) !== 'out_of_stock'
 const stockGoods = computed(() => goods.value.filter(inStock))
-const featured = computed(() => goods.value.find((product) => product.siteHero) || goods.value.find((product) => hasProductLabel(product, 'new') && inStock(product)) || stockGoods.value[0] || goods.value[0] || null)
+const featured = computed(() => catalog.value?.hero || goods.value.find((product) => product.siteHero) || goods.value.find((product) => hasProductLabel(product, 'new') && inStock(product)) || stockGoods.value[0] || goods.value[0] || null)
 const featuredTitle = computed(() => featured.value ? getLocalizedField(featured.value.title, locale.value) : '')
 const featuredPrice = computed(() => featured.value ? getPriceByLocale(getProductEffectivePrice(featured.value), locale.value) : 0)
 const featuredImage = computed(() => featured.value ? getPrimaryProductImage(featured.value) : '')
@@ -155,14 +155,18 @@ onMounted(() => {
             </button>
             <div class="faq-panel" :class="{ 'is-open': shelfOpen(shelf.name) }">
               <div class="faq-panel-clip">
-                <div class="faq-panel-text px-4 pb-3">
-                  <ul v-if="shelfItems(shelf).length" class="space-y-1 text-sm">
-                    <li v-for="item in shelfItems(shelf)" :key="item.name" class="flex items-baseline justify-between gap-3">
-                      <span>{{ item.name }}</span>
-                      <span class="shrink-0 tabular">{{ item.stock }} {{ isRu ? 'шт.' : 'pcs' }}</span>
-                    </li>
-                  </ul>
-                  <p v-else class="text-sm paper-muted">{{ isRu ? 'Сейчас пусто' : 'Nothing here right now' }}</p>
+                <div class="faq-panel-text px-3 pb-3">
+                  <div v-if="shelfItems(shelf).length" class="shelf-table-wrap">
+                    <table class="shelf-table">
+                      <tbody>
+                        <tr v-for="item in shelfItems(shelf)" :key="item.name">
+                          <td>{{ item.name }}</td>
+                          <td>{{ item.stock }} {{ isRu ? 'шт.' : 'pcs' }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p v-else class="px-1 text-sm paper-muted">{{ isRu ? 'Сейчас пусто' : 'Nothing here right now' }}</p>
                 </div>
               </div>
             </div>

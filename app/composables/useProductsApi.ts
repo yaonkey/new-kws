@@ -3,6 +3,7 @@ import type { CatalogProduct } from '~/composables/useCart'
 
 export interface ProductsCatalog {
   products: CatalogProduct[]
+  hero?: CatalogProduct | null
 }
 
 export const useProductsApi = () => {
@@ -17,8 +18,8 @@ export const useProductsApi = () => {
     try {
       const response = await $fetch<ProductsCatalog>(`${baseUrl}/api/v1/products`)
       const products = response.products ?? []
-      if (products.length || !import.meta.dev) {
-        return { products }
+      if (products.length || response.hero || !import.meta.dev) {
+        return { products, hero: response.hero ?? null }
       }
     } catch (error) {
       if (!import.meta.dev) {

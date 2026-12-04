@@ -468,6 +468,37 @@
   transform: translateY(0);
 }
 
+.shelf-table-wrap {
+  overflow: hidden;
+  border-radius: 0.85rem;
+}
+
+.shelf-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  color: #f6ecdf;
+}
+
+.shelf-table td {
+  padding: 0.48rem 0.85rem;
+  background: #24161c;
+}
+
+.shelf-table tr:nth-child(even) td {
+  background: #3a2c28;
+}
+
+.shelf-table td:last-child {
+  width: 5.5rem;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: #f3c7cb;
+}
+
 .site-head.is-compact .head-mark img {
   height: 4.5rem;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
