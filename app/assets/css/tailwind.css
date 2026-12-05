@@ -491,12 +491,21 @@
   background: #3a2c28;
 }
 
-.shelf-table td:last-child {
-  width: 5.5rem;
+.shelf-table td.shelf-price,
+.shelf-table td.shelf-qty {
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   color: #f3c7cb;
+}
+
+.shelf-table td.shelf-price {
+  width: 7.4rem;
+  color: #f6ecdf;
+}
+
+.shelf-table td.shelf-qty {
+  width: 4.8rem;
 }
 
 .site-head.is-compact .head-mark img {

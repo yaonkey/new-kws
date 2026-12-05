@@ -3,6 +3,7 @@ import { mockShelves } from '~/data/mockCatalog'
 export type PublicShelfItem = {
   name: string
   stock: number
+  price?: number | null
 }
 
 export type PublicShelf = {

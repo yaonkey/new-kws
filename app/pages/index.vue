@@ -53,13 +53,51 @@ const socialLinks = [
   { key: 'pikabu', href: 'https://pikabu.ru/@megawhat' },
 ] as const
 
-const openShelves = ref<string[]>([])
-const shelfOpen = (name: string) => openShelves.value.includes(name)
+const openShelf = ref<string | null>(null)
+const shelfOpen = (name: string) => openShelf.value === name
 const toggleShelf = (name: string) => {
-  openShelves.value = shelfOpen(name) ? openShelves.value.filter((item) => item !== name) : [...openShelves.value, name]
+  openShelf.value = openShelf.value === name ? null : name
 }
-const shelfItems = (shelf: { items?: { name: string; stock: number }[] }) =>
-  [...(shelf.items || [])].filter((item) => item.stock > 0).sort((a, b) => a.name.localeCompare(b.name, 'ru'))
+const publicShelfName = (name: string) => {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  const tail = parts[parts.length - 1] || ''
+  if (parts.length > 1 && /^\p{L}$/u.test(tail)) parts.pop()
+  return parts.join(' ')
+}
+const shelfItems = (shelf: { items?: { name: string; stock: number; price?: number | null }[] }) => {
+  const totals = new Map<string, { name: string; stock: number; prices: Map<number, number> }>()
+  for (const item of shelf.items || []) {
+    const name = publicShelfName(item.name)
+    const stock = Math.trunc(Number(item.stock) || 0)
+    if (!name || stock <= 0) continue
+    const key = name.toLocaleLowerCase('ru')
+    const row = totals.get(key) || { name, stock: 0, prices: new Map<number, number>() }
+    row.stock += stock
+    const price = item.price == null ? null : Math.round(Number(item.price))
+    if (price != null && price > 0) row.prices.set(price, (row.prices.get(price) || 0) + stock)
+    totals.set(key, row)
+  }
+  return [...totals.values()]
+    .map((row) => {
+      let price: number | null = null
+      let best = -1
+      for (const [amount, count] of row.prices) {
+        if (count > best || (count === best && price != null && amount > price)) {
+          price = amount
+          best = count
+        }
+      }
+      return { name: row.name, stock: row.stock, price }
+    })
+    .sort((a, b) => a.name.localeCompare(b.name, 'ru'))
+}
+const shelfPriced = (shelf: { items?: { name: string; stock: number; price?: number | null }[] }) =>
+  shelfItems(shelf).some((item) => item.price)
+const shelfPriceLabel = (price: number) => {
+  const amount = getPriceByLocale({ rub: price }, locale.value)
+  const formatted = new Intl.NumberFormat(isRu.value ? 'ru-RU' : 'en-US', { maximumFractionDigits: isRu.value ? 0 : 2 }).format(amount)
+  return `${formatted} ${t('currency')}`
+}
 
 const cart = useCart()
 const { flyToCart } = useCartFx()
@@ -132,7 +170,7 @@ onMounted(() => {
       </div>
     </section>
 
-    <section v-if="upcomingMarket || shelves?.length" class="mt-14 grid gap-4 lg:grid-cols-2">
+    <section v-if="upcomingMarket || shelves?.length" class="mt-14 grid items-start gap-4 lg:grid-cols-2">
       <article v-if="upcomingMarket" v-reveal class="paper reveal p-6">
         <p class="script text-2xl text-circus-red">{{ upcomingMarket.is_past ? t('home.marketTitlePast') : t('home.marketTitle') }}</p>
         <h2 class="mt-1 font-display text-2xl font-bold">
@@ -161,7 +199,8 @@ onMounted(() => {
                       <tbody>
                         <tr v-for="item in shelfItems(shelf)" :key="item.name">
                           <td>{{ item.name }}</td>
-                          <td>{{ item.stock }} {{ isRu ? 'шт.' : 'pcs' }}</td>
+                          <td v-if="shelfPriced(shelf)" class="shelf-price">{{ item.price ? shelfPriceLabel(item.price) : '' }}</td>
+                          <td class="shelf-qty">{{ item.stock }} {{ isRu ? 'шт.' : 'pcs' }}</td>
                         </tr>
                       </tbody>
                     </table>
