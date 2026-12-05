@@ -9,9 +9,6 @@ const { open } = useCartDrawer()
 const popping = ref(false)
 const compact = ref(false)
 const folded = ref(false)
-const spacer = ref(0)
-const head = ref<HTMLElement | null>(null)
-let tearing = false
 let lastY = 0
 
 watch(pop, async () => {
@@ -20,68 +17,22 @@ watch(pop, async () => {
   popping.value = true
 })
 
-const tearOff = async () => {
-  const el = head.value
-  if (!el || tearing || compact.value) return
-  tearing = true
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const firstTop = el.getBoundingClientRect().top
-  spacer.value = el.offsetHeight
-  compact.value = true
-  await nextTick()
-  if (reduce) {
-    tearing = false
-    return
-  }
-  const dy = Math.max(-36, Math.min(0, firstTop - el.getBoundingClientRect().top))
-  el.style.transition = 'none'
-  el.style.transform = `translateY(${dy}px)`
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      el.style.transition = 'transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.45s ease, box-shadow 0.62s ease'
-      el.style.transform = ''
-      window.setTimeout(() => {
-        if (el.style.transform === '') el.style.transition = ''
-        tearing = false
-        onScroll()
-      }, 640)
-    })
-  })
-}
-
-const settleBack = async () => {
-  const el = head.value
-  if (!el || tearing || !compact.value) return
-  tearing = true
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  compact.value = false
-  el.style.transition = ''
-  el.style.transform = ''
-  await nextTick()
-  window.setTimeout(() => {
-    tearing = false
-  }, reduce ? 0 : 640)
-}
-
 const narrow = () => window.matchMedia('(max-width: 767px)').matches
 
 const onScroll = () => {
   const y = window.scrollY
   if (narrow()) {
-    if (y <= 12) folded.value = false
-    else if (y > lastY + 10) folded.value = true
-    else if (lastY - y > 10) folded.value = false
+    compact.value = false
+    if (y <= 8) folded.value = false
+    else if (y > lastY + 6) folded.value = true
+    else if (lastY - y > 6) folded.value = false
     lastY = y
     return
   }
   folded.value = false
   lastY = y
-  if (tearing) return
-  if (!compact.value && y > 72) {
-    tearOff()
-    return
-  }
-  if (compact.value && y < 16) settleBack()
+  if (!compact.value && y > 56) compact.value = true
+  else if (compact.value && y < 12) compact.value = false
 }
 
 onMounted(() => {
@@ -112,8 +63,8 @@ const isCurrent = (to: string, exact: boolean) => {
 </script>
 
 <template>
-  <div class="site-head-slot" :style="compact ? { height: `${spacer}px` } : undefined">
-    <header ref="head" class="site-head" :class="{ 'is-compact': compact, 'is-folded': folded }">
+  <div class="site-head-slot">
+    <header class="site-head" :class="{ 'is-compact': compact, 'is-folded': folded }">
       <nav class="header-nav">
         <NuxtLink
           v-for="link in links"
@@ -147,7 +98,8 @@ const isCurrent = (to: string, exact: boolean) => {
           </button>
       </div>
       <NuxtLink :to="localePath('/')" class="head-mark" :aria-label="t('nav.home')">
-        <img src="/images/brand-logo-cutout.png" alt="Kofworkshop" width="537" height="601">
+        <img class="mark-crest" src="/images/brand-logo-crest.png" alt="" width="903" height="976">
+        <img class="mark-wide" src="/images/brand-logo-wide.png" alt="Kofworkshop" width="1013" height="512">
       </NuxtLink>
     </header>
   </div>

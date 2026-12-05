@@ -67,7 +67,7 @@ const add = () => {
           <img :src="image" :alt="title" class="absolute inset-0 h-full w-full object-cover">
         </div>
         <div class="quick-copy relative space-y-4 overflow-auto p-5 sm:p-7">
-          <button class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-white text-[#111111] border border-[#898989]" :aria-label="t('products.close')" @click="close">✕</button>
+          <button class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-white text-[#262626] border border-[#898989]" :aria-label="t('products.close')" @click="close">✕</button>
           <h2 class="pr-10 font-display text-3xl font-bold">{{ title }}</h2>
           <span class="inline-flex rounded-full bg-[#A80011] px-3 py-1 text-xs font-semibold text-white">{{ badge }}</span>
           <div v-if="product.shelves?.length" class="space-y-1 text-sm">
