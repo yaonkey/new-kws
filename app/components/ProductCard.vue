@@ -79,11 +79,13 @@ const handleQuickAdd = (event: MouseEvent) => {
           class="aspect-square w-full object-cover"
         @error="imageFailed = true"
       >
-      <span class="absolute left-3 top-3 rounded-full border border-circus-cream bg-circus-red px-2.5 py-1 text-[11px] font-semibold text-circus-cream">
-        {{ badge }}
-      </span>
-      <span v-if="product.shelves?.length" class="absolute bottom-3 left-3 rounded-full border border-circus-cream bg-[#24161c] px-2.5 py-1 text-[11px] font-semibold text-circus-cream">
-        {{ t('products.stock.onShelf') }}
+      <span class="absolute left-3 top-3 flex max-w-[calc(100%-1.5rem)] flex-wrap gap-1.5">
+        <span class="rounded-full border border-circus-cream bg-circus-red px-2.5 py-1 text-[11px] font-semibold text-circus-cream">
+          {{ badge }}
+        </span>
+        <span v-if="product.shelves?.length" class="rounded-full border border-circus-cream bg-[#24161c] px-2.5 py-1 text-[11px] font-semibold text-circus-cream">
+          {{ t('products.stock.onShelf') }}
+        </span>
       </span>
     </div>
     <div class="flex flex-1 flex-col gap-2 p-3 sm:p-4">

@@ -76,6 +76,7 @@
       "in_stock": "в наличии",
       "out_of_stock": "на заказ",
       "pieces": "{count} шт",
+      "shelfPieces": "{count} шт.",
       "onShelf": "есть на полочке"
     }
   },

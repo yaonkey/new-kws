@@ -72,7 +72,7 @@ const add = () => {
           <span class="inline-flex rounded-full bg-[#efe6dc] px-3 py-1 text-xs font-semibold">{{ badge }}</span>
           <div v-if="product.shelves?.length" class="space-y-1 text-sm">
             <p class="font-semibold">{{ t('products.stock.onShelf') }}</p>
-            <p v-for="shelf in product.shelves" :key="shelf.name">{{ shelf.name }} · {{ shelf.stock }}</p>
+            <p v-for="shelf in product.shelves" :key="shelf.name">{{ shelf.name }} · {{ t('products.stock.shelfPieces', { count: shelf.stock }) }}</p>
           </div>
           <p v-if="description" class="leading-relaxed paper-muted">{{ description }}</p>
           <ul v-if="details.length" class="space-y-1 text-sm paper-muted">

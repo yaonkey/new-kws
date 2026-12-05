@@ -230,6 +230,10 @@ useHead({
         <p v-if="stockStatus !== 'unknown'" class="text-sm font-medium paper-muted">
           {{ t(`products.stock.${stockStatus}`) }}
         </p>
+        <div v-if="product.shelves?.length" class="space-y-1 text-sm">
+          <p class="font-semibold">{{ t('products.stock.onShelf') }}</p>
+          <p v-for="shelf in product.shelves" :key="shelf.name">{{ shelf.name }} · {{ t('products.stock.shelfPieces', { count: shelf.stock }) }}</p>
+        </div>
 
         <section class="rounded-2xl bg-white/70 p-4 text-sm">
           <h2 class="mb-3 font-semibold">{{ t('products.metaTitle') }}</h2>

@@ -76,6 +76,7 @@
       "in_stock": "in stock",
       "out_of_stock": "made to order",
       "pieces": "{count} pcs",
+      "shelfPieces": "{count} pcs",
       "onShelf": "on a shelf"
     }
   },
