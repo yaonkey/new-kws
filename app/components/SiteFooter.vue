@@ -30,7 +30,7 @@ const socialLinks = [
           :href="link.href"
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-full border border-[#e4d8ce] px-3 py-1 text-xs hover:border-circus-red"
+          class="rounded-full border border-white px-3 py-1 text-xs hover:border-circus-red"
         >
           {{ t(`social.${link.key}`) }}
         </a>

@@ -117,7 +117,7 @@ useSeoMeta({
             ? 'Платить на сайте не нужно и заполнять нечего. Кладёте выбранное в корзину, жмёте одну кнопку — и дальше договариваемся в переписке.'
             : 'Nothing is paid or filled in on the site. Put your picks in the cart, press one button, and we sort out the rest in a chat.' }}
         </p>
-        <p class="script mt-3 text-2xl text-[#f3c7cb]">{{ ru ? 'мы на связи в телеграме' : 'we are in Telegram' }}</p>
+        <p class="script mt-3 text-2xl text-[#A80011]">{{ ru ? 'мы на связи в телеграме' : 'we are in Telegram' }}</p>
         <div class="mt-6 flex flex-wrap gap-3">
           <NuxtLink :to="localePath('/products')" class="circus-btn-primary">{{ ru ? 'Смотреть каталог и цены' : 'See the catalog and prices' }}</NuxtLink>
           <a href="https://t.me/Kofonkina" target="_blank" rel="noopener noreferrer" class="circus-btn-secondary">{{ ru ? 'Написать в телеграм' : 'Message on Telegram' }}</a>
@@ -134,7 +134,7 @@ useSeoMeta({
     <section class="mt-14">
       <p class="text-xs uppercase tracking-[0.22em] text-circus-red">{{ ru ? 'со стороны покупателя' : 'from your side' }}</p>
       <h2 class="circus-heading mt-2 text-4xl font-bold">{{ ru ? 'Как устроен заказ' : 'How an order works' }}</h2>
-      <p class="script mt-1 text-2xl text-[#f3c7cb]">{{ ru ? 'от «хочу эту» до «уже у меня»' : 'from “I want this one” to “it is mine”' }}</p>
+      <p class="script mt-1 text-2xl text-[#A80011]">{{ ru ? 'от «хочу эту» до «уже у меня»' : 'from “I want this one” to “it is mine”' }}</p>
       <ol class="mt-6 grid gap-4 md:grid-cols-3">
         <li v-for="(step, index) in steps" :key="step.title" v-reveal class="paper reveal p-5" :style="{ '--rd': `${index * 80}ms` }">
           <p class="text-xs uppercase tracking-[0.16em] text-circus-red">{{ index + 1 }}</p>

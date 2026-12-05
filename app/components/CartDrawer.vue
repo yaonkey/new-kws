@@ -32,16 +32,16 @@ const handleClearCart = () => {
   </Transition>
 
   <aside
-    class="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-[#14110f] text-[#f4eadf] shadow-2xl transition-transform duration-300"
+    class="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-[#111111] text-white shadow-2xl transition-transform duration-300"
     :class="isOpen ? 'translate-x-0' : 'translate-x-full'"
   >
     <div class="flex items-center justify-between px-5 py-4">
       <h2 class="font-display text-2xl font-bold">{{ t('cart.title') }}</h2>
-      <button class="grid h-9 w-9 place-items-center rounded-full border border-[#ead9c8]/40 text-[#f4eadf]" @click="close">✕</button>
+      <button class="grid h-9 w-9 place-items-center rounded-full border border-white/40 text-white" @click="close">✕</button>
     </div>
 
     <div :key="motionKey" class="flex-1 overflow-y-auto px-5 pb-4">
-      <div v-if="!items.length" class="rounded-2xl bg-[#1e1916] p-5 text-center text-[#cbb6a6]">
+      <div v-if="!items.length" class="rounded-2xl bg-[#414141] p-5 text-center text-[#898989]">
         {{ t('cart.empty') }}
       </div>
       <div v-else class="space-y-3">
@@ -61,11 +61,11 @@ const handleClearCart = () => {
           <div class="min-w-0 flex-1">
             <p class="truncate text-sm font-semibold">{{ item.title[locale as 'ru' | 'en'] }}</p>
             <p v-if="item.kind === 'pdf'" class="text-[11px] font-semibold uppercase tracking-wide text-circus-red">{{ t('cart.pdfItem') }}</p>
-            <p class="text-xs text-[#cbb6a6]">{{ getPriceByLocale(item.price, locale) }} {{ localizedCurrency }}</p>
+            <p class="text-xs text-[#898989]">{{ getPriceByLocale(item.price, locale) }} {{ localizedCurrency }}</p>
             <div class="mt-2 flex items-center gap-2">
-              <button class="grid h-7 w-7 place-items-center rounded-full border border-[#ead9c8]/40" @click="decrementItem(item.id)">-</button>
+              <button class="grid h-7 w-7 place-items-center rounded-full border border-white/40" @click="decrementItem(item.id)">-</button>
               <span class="min-w-5 text-center text-sm font-semibold">{{ item.quantity }}</span>
-              <button class="grid h-7 w-7 place-items-center rounded-full border border-[#ead9c8]/40" @click="incrementItem(item.id)">+</button>
+              <button class="grid h-7 w-7 place-items-center rounded-full border border-white/40" @click="incrementItem(item.id)">+</button>
               <button class="ml-auto text-xs text-circus-red" @click="removeItem(item.id)">{{ t('cart.remove') }}</button>
             </div>
           </div>
@@ -73,9 +73,9 @@ const handleClearCart = () => {
       </div>
     </div>
 
-    <div v-if="isOpen" class="cart-foot border-t border-[#ead9c8]/20 px-5 py-4">
+    <div v-if="isOpen" class="cart-foot border-t border-white/20 px-5 py-4">
       <template v-if="items.length">
-        <p class="text-sm text-[#cbb6a6]">{{ t('cart.total') }}</p>
+        <p class="text-sm text-[#898989]">{{ t('cart.total') }}</p>
         <p class="text-2xl font-bold">{{ localizedTotal }} {{ localizedCurrency }}</p>
         <button class="circus-btn-primary mt-3 w-full" @click="openCheckout">{{ t('cart.checkout') }}</button>
         <button class="mt-2 w-full text-sm text-circus-red" @click="handleClearCart">{{ t('cart.clear') }}</button>

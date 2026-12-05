@@ -128,7 +128,7 @@ onMounted(() => {
       <div v-reveal class="reveal">
         <p class="text-xs uppercase tracking-[0.22em] text-circus-red">{{ t('home.brandTagline') }}</p>
         <h1 class="circus-heading mt-3 whitespace-nowrap text-[clamp(2.5rem,6.2vw,4.6rem)] font-bold leading-none"><span class="text-circus-red">Kof</span>workshop</h1>
-        <p class="script mt-3 text-3xl text-[#f3c7cb]">{{ t('home.handLine') }}</p>
+        <p class="script mt-3 text-3xl text-[#A80011]">{{ t('home.handLine') }}</p>
         <p class="mt-4 max-w-xl text-circus-muted">{{ t('home.subtitle') }}</p>
         <div class="mt-6 flex flex-wrap gap-3">
           <NuxtLink :to="localePath('/products')" class="circus-btn-primary">{{ t('home.ctaProducts') }}</NuxtLink>
@@ -161,7 +161,7 @@ onMounted(() => {
     <section class="mt-14">
       <div class="mb-4 flex items-end justify-between gap-3">
         <h2 class="circus-heading text-3xl font-bold">{{ t('home.nowInStock') }}</h2>
-        <NuxtLink :to="localePath('/products')" class="script text-2xl text-[#f3c7cb]">{{ t('home.allCatalog') }}</NuxtLink>
+        <NuxtLink :to="localePath('/products')" class="script text-2xl text-[#A80011]">{{ t('home.allCatalog') }}</NuxtLink>
       </div>
       <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <div v-for="(product, index) in stockGoods.slice(0, 4)" :key="product.slug" v-reveal class="reveal" :style="{ '--rd': `${index * 70}ms` }">
@@ -234,7 +234,7 @@ onMounted(() => {
       <p class="mt-2 paper-muted">{{ t('home.socialSubtitle') }}</p>
       <NuxtLink :to="localePath('/socials')" class="circus-btn-primary mt-4">{{ t('home.openSocialsPage') }}</NuxtLink>
       <div class="mt-4 flex flex-wrap gap-2">
-        <a v-for="link in socialLinks" :key="link.href" :href="link.href" target="_blank" rel="noopener noreferrer" class="rounded-full border border-[#e4d8ce] px-3 py-1 text-sm hover:border-circus-red">
+        <a v-for="link in socialLinks" :key="link.href" :href="link.href" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white px-3 py-1 text-sm hover:border-circus-red">
           {{ t(`social.${link.key}`) }}
         </a>
       </div>

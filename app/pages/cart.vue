@@ -38,9 +38,9 @@ useSeoMeta({
             <p class="text-sm paper-muted">{{ getPriceByLocale(item.price, locale) }} {{ localizedCurrency }}</p>
           </div>
           <div class="flex items-center gap-2">
-            <button class="grid h-8 w-8 place-items-center rounded-full bg-[#efe6dc]" @click="decrementItem(item.id)">-</button>
+            <button class="grid h-8 w-8 place-items-center rounded-full bg-white text-[#111111] border border-[#898989]" @click="decrementItem(item.id)">-</button>
             <span class="min-w-6 text-center font-semibold">{{ item.quantity }}</span>
-            <button class="grid h-8 w-8 place-items-center rounded-full bg-[#efe6dc]" @click="incrementItem(item.id)">+</button>
+            <button class="grid h-8 w-8 place-items-center rounded-full bg-white text-[#111111] border border-[#898989]" @click="incrementItem(item.id)">+</button>
             <button class="ml-2 text-sm text-circus-red" @click="removeItem(item.id)">{{ t('cart.remove') }}</button>
           </div>
         </article>

@@ -49,7 +49,7 @@ useSeoMeta({
   <div>
     <p class="text-xs uppercase tracking-[0.22em] text-circus-red">{{ t('patterns.eyebrow') }}</p>
     <h1 class="circus-heading mt-2 text-5xl font-bold md:text-7xl">{{ t('patterns.title') }}</h1>
-    <p class="script mt-2 text-2xl text-[#f3c7cb]">{{ t('patterns.handLine') }}</p>
+    <p class="script mt-2 text-2xl text-[#A80011]">{{ t('patterns.handLine') }}</p>
     <p class="mt-3 max-w-2xl text-circus-muted">{{ t('patterns.subtitle') }}</p>
 
     <input v-model="searchQuery" type="search" :placeholder="t('patterns.searchPlaceholder')" class="circus-input mt-6 w-full max-w-md bg-white/10">

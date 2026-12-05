@@ -83,7 +83,7 @@ const handleQuickAdd = (event: MouseEvent) => {
         <span class="rounded-full border border-circus-cream bg-circus-red px-2.5 py-1 text-[11px] font-semibold text-circus-cream">
           {{ badge }}
         </span>
-        <span v-if="product.shelves?.length" class="rounded-full border border-circus-cream bg-[#24161c] px-2.5 py-1 text-[11px] font-semibold text-circus-cream">
+        <span v-if="product.shelves?.length" class="rounded-full border border-circus-cream bg-[#111111] px-2.5 py-1 text-[11px] font-semibold text-circus-cream">
           {{ t('products.stock.onShelf') }}
         </span>
       </span>

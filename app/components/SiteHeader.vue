@@ -128,8 +128,8 @@ const isCurrent = (to: string, exact: boolean) => {
       </nav>
       <div class="header-tools">
           <div class="head-locale flex shrink-0 rounded-full border border-circus-cream/40 bg-black/35 p-0.5 text-xs text-circus-cream">
-            <button class="rounded-full px-2 py-1" :class="locale === 'ru' ? 'bg-circus-red text-circus-cream' : 'text-circus-cream/70'" @click="setLocale('ru')">RU</button>
-            <button class="rounded-full px-2 py-1" :class="locale === 'en' ? 'bg-circus-red text-circus-cream' : 'text-circus-cream/70'" @click="setLocale('en')">EN</button>
+            <button class="rounded-full px-2 py-1" :class="locale === 'ru' ? 'bg-circus-redDeep text-white' : 'text-white/70'" @click="setLocale('ru')">RU</button>
+            <button class="rounded-full px-2 py-1" :class="locale === 'en' ? 'bg-circus-redDeep text-white' : 'text-white/70'" @click="setLocale('en')">EN</button>
           </div>
           <button
             id="cart-button"

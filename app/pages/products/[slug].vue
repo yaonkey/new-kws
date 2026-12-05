@@ -174,7 +174,7 @@ useHead({
     </nav>
 
     <article v-if="product" class="paper grid items-start overflow-hidden md:grid-cols-[1.05fr_0.95fr]">
-      <div class="bg-[#efe6dc] p-3">
+      <div class="bg-white text-[#111111] p-3">
         <div
           class="grid gap-3"
           :class="galleryImages.length > 1 ? 'md:grid-cols-[1fr_110px]' : 'grid-cols-1'"

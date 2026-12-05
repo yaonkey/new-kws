@@ -49,7 +49,7 @@ useSeoMeta({
         <svg class="zigzag mt-2 h-4 w-36 text-circus-red" viewBox="0 0 140 16" fill="none" aria-hidden="true">
           <path d="M2 12 L14 4 L26 12 L38 4 L50 12 L62 4 L74 12 L86 4 L98 12 L110 4 L122 12 L134 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        <p class="script mt-2 text-2xl text-[#f3c7cb]">{{ t('products.handLine') }}</p>
+        <p class="script mt-2 text-2xl text-[#A80011]">{{ t('products.handLine') }}</p>
         <p class="mt-3 max-w-xl text-circus-muted">
           {{ t('products.summary', { count: products.length, min: minPrice, max: maxPrice }) }}
         </p>
@@ -117,7 +117,7 @@ useSeoMeta({
       <section v-for="group in groups" :key="group.key">
         <header class="mb-4 flex items-end gap-3">
           <h2 class="fandom-tag text-lg">{{ group.label }}</h2>
-          <p class="script text-2xl text-[#f3c7cb]">{{ worksLabel(group.items.length) }}</p>
+          <p class="script text-2xl text-[#A80011]">{{ worksLabel(group.items.length) }}</p>
         </header>
         <div class="grid grid-cols-2 gap-3 lg:grid-cols-3">
           <div v-for="(product, index) in group.items" :key="product.slug" v-reveal class="reveal" :style="{ '--rd': `${Math.min(index, 8) * 70}ms` }">
