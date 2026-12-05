@@ -41,7 +41,7 @@ const handleClearCart = () => {
     </div>
 
     <div :key="motionKey" class="flex-1 overflow-y-auto px-5 pb-4">
-      <div v-if="!items.length" class="rounded-2xl bg-[#414141] p-5 text-center text-[#898989]">
+      <div v-if="!items.length" class="rounded-2xl bg-[#2B2B2B] p-5 text-center text-[#898989]">
         {{ t('cart.empty') }}
       </div>
       <div v-else class="space-y-3">

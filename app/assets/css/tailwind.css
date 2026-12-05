@@ -272,15 +272,13 @@
   top: 0;
   bottom: 0;
   left: 0;
-  width: calc(100% + 104px);
+  width: calc(100% + 120px);
   background-image: repeating-linear-gradient(
     90deg,
-    #111111 0 18px,
-    #414141 18px 26px,
-    #111111 26px 46px,
-    #414141 46px 52px
+    #111111 0 60px,
+    #2B2B2B 60px 120px
   );
-  animation: stripeDrift 56s linear infinite;
+  animation: stripeDrift 64s linear infinite;
   will-change: transform;
 }
 
@@ -399,7 +397,7 @@
 }
 
 .site-main {
-  background-color: #111;
+  background-color: rgba(17, 17, 17, 0.78);
   padding: 8px 32px 32px;
   border-radius: 0 0 32px 32px;
   margin-bottom: 32px;
@@ -565,7 +563,7 @@
 }
 
 .shelf-table tr:nth-child(even) td {
-  background: #414141;
+  background: #2B2B2B;
 }
 
 .shelf-table td.shelf-price,
@@ -1214,7 +1212,7 @@
 
 @keyframes stripeDrift {
   from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-104px, 0, 0); }
+  to { transform: translate3d(-120px, 0, 0); }
 }
 
 @keyframes lightBreath {

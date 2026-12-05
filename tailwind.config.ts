@@ -7,7 +7,7 @@ export default <Partial<Config>>{
         circus: {
           bg: '#111111',
           surface: '#111111',
-          surfaceSoft: '#414141',
+          surfaceSoft: '#2B2B2B',
           border: '#898989',
           text: '#ffffff',
           muted: '#898989',
