@@ -397,6 +397,19 @@
   z-index: 40;
 }
 
+.site-main {
+  background-color: #111;
+  padding: 32px;
+  border-radius: 32px;
+  margin-bottom: 32px;
+}
+
+.footer-mark {
+  display: block;
+  width: 6.5rem;
+  height: auto;
+}
+
 .site-head {
   position: relative;
   z-index: 40;
@@ -404,13 +417,14 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   column-gap: 0.6rem;
-  padding: 0.7rem 0.9rem 0.4rem;
+  padding: 0.2rem 0.9rem 0.15rem;
   background: transparent;
   transition: padding 0.75s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.75s ease, box-shadow 0.75s ease;
 }
 
 .site-head.is-compact {
-  padding: 0.4rem 0.8rem;
+  align-items: center;
+  padding: 0.28rem 0.8rem;
   background: #111111;
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
 }
@@ -419,8 +433,9 @@
   display: grid;
   grid-column: 2;
   grid-row: 1;
-  width: 10.4rem;
-  height: 10.8rem;
+  width: 6.6rem;
+  height: 6.9rem;
+  align-self: start;
   margin: 0;
   justify-self: center;
   place-items: center;
@@ -443,8 +458,9 @@
 
 .site-head.is-compact .head-mark,
 .site-head.is-folded .head-mark {
-  width: 8.8rem;
-  height: 4.45rem;
+  width: 6.4rem;
+  height: 3.15rem;
+  align-self: center;
 }
 
 .site-head.is-compact .mark-crest,

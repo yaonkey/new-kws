@@ -18,6 +18,7 @@ const socialLinks = [
 <template>
   <footer class="px-4 pb-6 sm:px-6">
     <div class="paper mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-6 text-sm">
+      <img class="footer-mark" src="/images/brand-logo-transparent.png" alt="Kofworkshop" width="903" height="976">
       <p>{{ t('footer.copyright') }}</p>
       <div class="flex flex-wrap gap-3">
         <NuxtLink :to="localePath('/products')" class="hover:text-circus-red">{{ t('nav.products') }}</NuxtLink>
