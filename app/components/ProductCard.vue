@@ -88,17 +88,17 @@ const handleQuickAdd = (event: MouseEvent) => {
         </span>
       </span>
     </div>
-    <div class="flex flex-1 flex-col gap-2 p-3 sm:p-4">
-      <h3 class="line-clamp-2 text-base font-semibold leading-snug">{{ productTitle }}</h3>
-      <p v-if="note" class="line-clamp-2 text-sm paper-muted">{{ note }}</p>
-      <div class="mt-auto flex items-end justify-between gap-2 pt-2">
-        <p class="min-w-0">
-          <span v-if="isOnSale" class="mr-1 text-xs paper-muted line-through">{{ localizedBasePrice }}</span>
-          <span class="text-base font-bold">{{ localizedPrice }} {{ t('currency') }}</span>
+    <div class="flex flex-1 flex-col gap-1 p-2.5 sm:gap-2 sm:p-4">
+      <h3 class="line-clamp-2 text-sm font-semibold leading-tight sm:text-base sm:leading-snug">{{ productTitle }}</h3>
+      <p v-if="note" class="line-clamp-1 text-xs paper-muted sm:line-clamp-2 sm:text-sm">{{ note }}</p>
+      <div class="mt-auto flex flex-col items-start gap-1 pt-1 sm:flex-row sm:items-end sm:justify-between sm:gap-2 sm:pt-2">
+        <p class="min-w-0 leading-none">
+          <span v-if="isOnSale" class="mr-1 text-[11px] paper-muted line-through sm:text-xs">{{ localizedBasePrice }}</span>
+          <span class="text-sm font-bold sm:text-base">{{ localizedPrice }} {{ t('currency') }}</span>
         </p>
         <button
           v-if="canBuyProduct"
-          class="circus-btn-primary shrink-0 px-3 py-1.5 text-xs"
+          class="circus-btn-primary shrink-0 px-2.5 py-1 text-[11px] sm:px-3 sm:py-1.5 sm:text-xs"
           @click.stop="handleQuickAdd"
         >
           {{ justAdded ? t('products.added') : t('products.addToCart') }}

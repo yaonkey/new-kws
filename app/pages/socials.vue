@@ -210,7 +210,7 @@ useSeoMeta({
           :href="social.href"
           target="_blank"
           rel="noopener noreferrer"
-          class="paper flex items-center justify-between px-5 py-4 hover:-translate-y-1"
+          class="social-card paper flex items-center justify-between px-5 py-4"
         >
           <span class="font-semibold">{{ t(`social.${social.key}`) }}</span>
           <span class="text-sm paper-muted">{{ social.href.replace('https://', '') }}</span>
