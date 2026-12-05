@@ -78,31 +78,7 @@ useSeoMeta({
 <template>
   <div>
     <section class="grid items-end gap-6 md:grid-cols-[1.3fr_0.7fr]">
-      <div class="relative">
-        <div ref="searchRoot" class="catalog-search" :class="{ 'is-open': searchOpen, 'has-query': searchQuery.trim() }">
-          <input
-            ref="searchInput"
-            v-model="searchQuery"
-            type="search"
-            :placeholder="t('products.searchPlaceholder')"
-            :tabindex="searchOpen ? 0 : -1"
-            :aria-hidden="searchOpen ? 'false' : 'true'"
-            class="catalog-search-field"
-            @keydown.escape="closeSearch"
-          >
-          <button
-            type="button"
-            class="catalog-search-btn"
-            :aria-label="t('products.search')"
-            :aria-expanded="searchOpen"
-            @click="toggleSearch"
-          >
-            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="6.5" />
-              <path d="M16 16l4.5 4.5" stroke-linecap="round" />
-            </svg>
-          </button>
-        </div>
+      <div>
         <p class="text-xs uppercase tracking-[0.22em] text-circus-red">{{ t('products.eyebrow') }}</p>
         <h1 class="circus-heading mt-2 text-5xl font-bold md:text-7xl">{{ t('products.title') }}</h1>
         <svg class="zigzag mt-2 h-4 w-36 text-circus-red" viewBox="0 0 140 16" fill="none" aria-hidden="true">
@@ -157,8 +133,34 @@ useSeoMeta({
           </span>
         </button>
       </div>
-      <div class="mt-4 border-t border-dashed border-white/25 pt-3 text-sm text-circus-muted">
-        {{ t('products.showing') }} {{ worksLabel(shown.length) }}
+      <div class="mt-4 flex items-center justify-between gap-3 border-t border-dashed border-white/25 pt-3 text-sm text-circus-muted">
+        <p>{{ t('products.showing') }} {{ worksLabel(shown.length) }}</p>
+        <div ref="searchRoot" class="catalog-search-slot">
+          <div class="catalog-search" :class="{ 'is-open': searchOpen, 'has-query': searchQuery.trim() }">
+            <input
+              ref="searchInput"
+              v-model="searchQuery"
+              type="search"
+              :placeholder="t('products.searchPlaceholder')"
+              :tabindex="searchOpen ? 0 : -1"
+              :aria-hidden="searchOpen ? 'false' : 'true'"
+              class="catalog-search-field"
+              @keydown.escape="closeSearch"
+            >
+            <button
+              type="button"
+              class="catalog-search-btn"
+              :aria-label="t('products.search')"
+              :aria-expanded="searchOpen"
+              @click="toggleSearch"
+            >
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="M16 16l4.5 4.5" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 

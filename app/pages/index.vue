@@ -124,7 +124,7 @@ onMounted(() => {
 
 <template>
   <div>
-    <section class="grid items-center gap-8 md:grid-cols-[1.15fr_0.85fr]">
+    <section class="hero-intro grid items-center gap-8 md:grid-cols-[1.15fr_0.85fr]">
       <div v-reveal class="reveal">
         <p class="text-xs uppercase tracking-[0.22em] text-circus-red">{{ t('home.brandTagline') }}</p>
         <h1 class="circus-heading mt-3 whitespace-nowrap text-[clamp(2.5rem,6.2vw,4.6rem)] font-bold leading-none"><span class="text-[#741C23]">Kof</span>workshop</h1>

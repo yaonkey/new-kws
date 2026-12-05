@@ -17,26 +17,27 @@ const socialLinks = [
 
 <template>
   <footer class="px-4 pb-6 sm:px-6">
-    <div class="paper footer-row mx-auto w-full max-w-6xl px-5 py-5 text-sm">
+    <div class="paper footer-card mx-auto w-full max-w-6xl px-5 py-5 text-sm">
       <img class="footer-mark" src="/images/brand-logo-wide.png" alt="Kofworkshop" width="1013" height="512">
       <div class="footer-copy">
-      <p>{{ t('footer.copyright') }}</p>
-      <div class="flex flex-wrap gap-3">
-        <NuxtLink :to="localePath('/products')" class="hover:text-circus-red">{{ t('nav.products') }}</NuxtLink>
-        <NuxtLink :to="localePath('/socials')" class="hover:text-circus-red">{{ t('nav.socials') }}</NuxtLink>
+        <p class="footer-brand">Kofworkshop</p>
+        <p class="footer-legal">{{ t('footer.copyright') }}</p>
+        <div class="footer-links">
+          <NuxtLink :to="localePath('/products')" class="hover:text-circus-red">{{ t('nav.products') }}</NuxtLink>
+          <NuxtLink :to="localePath('/socials')" class="hover:text-circus-red">{{ t('nav.socials') }}</NuxtLink>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-2">
+      <div class="footer-socials">
         <a
           v-for="link in socialLinks"
           :key="link.key"
           :href="link.href"
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-full border border-white px-3 py-1 text-xs hover:border-circus-red"
+          class="rounded-full border border-[#898989] px-3 py-1 text-xs hover:border-circus-red"
         >
           {{ t(`social.${link.key}`) }}
         </a>
-      </div>
       </div>
     </div>
   </footer>
