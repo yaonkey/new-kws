@@ -32,6 +32,33 @@ const featuredStock = computed(() => {
 })
 const marketPeriod = computed(() => upcomingMarket.value ? formatMarketPeriod(upcomingMarket.value, locale.value) : '')
 const isRu = computed(() => locale.value === 'ru')
+const giveaway = computed(() => catalog.value?.giveaway ?? null)
+const nowTick = ref(Date.now())
+let giveawayTimer: ReturnType<typeof setInterval> | undefined
+
+const giveawayEnded = computed(() => {
+  const card = giveaway.value
+  if (!card) return false
+  return card.ended || new Date(card.endsAt).getTime() <= nowTick.value
+})
+const giveawayTitle = computed(() => {
+  const card = giveaway.value
+  if (!card) return ''
+  return isRu.value ? card.title.ru : card.title.en
+})
+const giveawayLeft = computed(() => {
+  const card = giveaway.value
+  if (!card || giveawayEnded.value) return ''
+  const total = Math.max(0, Math.floor((new Date(card.endsAt).getTime() - nowTick.value) / 1000))
+  const days = Math.floor(total / 86400)
+  const hours = Math.floor((total % 86400) / 3600)
+  const minutes = Math.floor((total % 3600) / 60)
+  const seconds = total % 60
+  if (isRu.value) {
+    return days > 0 ? `${days} д ${hours} ч ${minutes} мин ${seconds} с` : `${hours} ч ${minutes} мин ${seconds} с`
+  }
+  return days > 0 ? `${days} d ${hours} h ${minutes} m ${seconds} s` : `${hours} h ${minutes} m ${seconds} s`
+})
 
 const services = computed(() => isRu.value
   ? ['Написание схем игрушек', 'Создание уникальных игрушек под запрос', 'Разработка новых коллекций к сезону', 'Изделия не только для детей: схемы, аксессуары и декор']
@@ -119,6 +146,11 @@ useSeoMeta({
 
 onMounted(() => {
   refreshMarket()
+  giveawayTimer = setInterval(() => { nowTick.value = Date.now() }, 1000)
+})
+
+onBeforeUnmount(() => {
+  if (giveawayTimer) clearInterval(giveawayTimer)
 })
 </script>
 
@@ -170,16 +202,42 @@ onMounted(() => {
       </div>
     </section>
 
-    <section v-if="upcomingMarket || shelves?.length" class="mt-14 grid items-start gap-4 lg:grid-cols-2">
-      <article v-if="upcomingMarket" v-reveal class="paper reveal p-6">
-        <p class="script text-2xl text-circus-red">{{ upcomingMarket.is_past ? t('home.marketTitlePast') : t('home.marketTitle') }}</p>
-        <h2 class="mt-1 font-display text-2xl font-bold">
-          <a v-if="upcomingMarket.link" :href="upcomingMarket.link" target="_blank" rel="noopener noreferrer">{{ upcomingMarket.name }}</a>
-          <template v-else>{{ upcomingMarket.name }}</template>
-        </h2>
-        <p class="mt-2 paper-muted">{{ marketPeriod }}</p>
-        <p v-if="upcomingMarket.address" class="text-sm paper-muted">{{ upcomingMarket.address }}</p>
-      </article>
+    <section v-if="upcomingMarket || giveaway || shelves?.length" class="mt-14 grid items-start gap-4 lg:grid-cols-2">
+      <div v-if="upcomingMarket || giveaway" class="space-y-4">
+        <article v-if="upcomingMarket" v-reveal class="paper reveal p-6">
+          <p class="script text-2xl text-circus-red">{{ upcomingMarket.is_past ? t('home.marketTitlePast') : t('home.marketTitle') }}</p>
+          <h2 class="mt-1 font-display text-2xl font-bold">
+            <a v-if="upcomingMarket.link" :href="upcomingMarket.link" target="_blank" rel="noopener noreferrer">{{ upcomingMarket.name }}</a>
+            <template v-else>{{ upcomingMarket.name }}</template>
+          </h2>
+          <p class="mt-2 paper-muted">{{ marketPeriod }}</p>
+          <p v-if="upcomingMarket.address" class="text-sm paper-muted">{{ upcomingMarket.address }}</p>
+        </article>
+        <a
+          v-if="giveaway"
+          v-reveal
+          class="giveaway-card paper reveal block p-6"
+          :class="{ 'is-live': !giveawayEnded }"
+          :href="giveaway.href"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg v-if="!giveawayEnded" class="giveaway-orbit" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="1.2" y="1.2" width="97.6" height="97.6" rx="7" pathLength="100" />
+            <rect class="is-second" x="1.2" y="1.2" width="97.6" height="97.6" rx="7" pathLength="100" />
+          </svg>
+          <p class="script text-2xl text-circus-red">{{ t('home.giveawayTitle') }}</p>
+          <div class="relative z-[1] mt-3 flex items-center gap-4">
+            <img v-if="giveaway.image" class="h-24 w-24 shrink-0 rounded-2xl object-cover" :src="giveaway.image" :alt="giveawayTitle">
+            <div class="min-w-0">
+              <h2 class="font-display text-2xl font-bold leading-tight">{{ giveawayTitle }}</h2>
+              <p v-if="giveawayEnded" class="mt-1 font-semibold">{{ t('home.giveawayEnded') }}</p>
+              <p v-else class="mt-1 text-lg font-semibold tabular-nums">{{ giveawayLeft }}</p>
+              <p v-if="!giveawayEnded" class="text-xs paper-muted">{{ t('home.giveawayMoscow') }}</p>
+            </div>
+          </div>
+        </a>
+      </div>
       <article v-if="shelves?.length" v-reveal class="paper reveal p-6" style="--rd: 80ms">
         <p class="script text-2xl text-circus-red">{{ t('home.shelvesTitle') }}</p>
         <ul class="mt-3 space-y-2">

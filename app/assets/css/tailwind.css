@@ -678,6 +678,42 @@
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
 }
 
+.giveaway-card {
+  position: relative;
+  text-decoration: none;
+}
+
+.giveaway-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.giveaway-orbit rect {
+  fill: none;
+  stroke: #741C23;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 14 36;
+  animation: giveawayDash 2.8s linear infinite;
+}
+
+.giveaway-orbit rect.is-second {
+  stroke: #A80011;
+  stroke-width: 2;
+  stroke-dasharray: 10 40;
+  animation-duration: 4.1s;
+  animation-direction: reverse;
+}
+
+@keyframes giveawayDash {
+  to { stroke-dashoffset: -100; }
+}
+
 .social-card {
   position: relative;
 }
@@ -1340,7 +1376,8 @@
   .cart-row,
   .cart-foot,
   .zigzag path,
-  .skeleton-card {
+  .skeleton-card,
+  .giveaway-orbit rect {
     animation: none;
     opacity: 1;
     transform: none;

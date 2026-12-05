@@ -1,9 +1,18 @@
 import { mockProducts } from '~/data/mockCatalog'
 import type { CatalogProduct } from '~/composables/useCart'
 
+export interface GiveawayCard {
+  title: { ru: string; en: string }
+  image: string
+  endsAt: string
+  ended: boolean
+  href: string
+}
+
 export interface ProductsCatalog {
   products: CatalogProduct[]
   hero?: CatalogProduct | null
+  giveaway?: GiveawayCard | null
 }
 
 export const useProductsApi = () => {
@@ -18,8 +27,8 @@ export const useProductsApi = () => {
     try {
       const response = await $fetch<ProductsCatalog>(`${baseUrl}/api/v1/products`)
       const products = response.products ?? []
-      if (products.length || response.hero || !import.meta.dev) {
-        return { products, hero: response.hero ?? null }
+      if (products.length || response.hero || response.giveaway || !import.meta.dev) {
+        return { products, hero: response.hero ?? null, giveaway: response.giveaway ?? null }
       }
     } catch (error) {
       if (!import.meta.dev) {
